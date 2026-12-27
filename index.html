@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nomi delle strade OSM</title>
 <meta name="description" content="Percorso e controllo per scrivere i nomi delle strade in OpenStreetMap secondo la wiki italiana e le regole Istat, con l'etimologia da Wikidata.">
+<link rel="canonical" href="https://name.giope.re/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="giope.re">
+<meta property="og:locale" content="it_IT">
+<meta property="og:url" content="https://name.giope.re/">
+<meta property="og:title" content="Come scrivere il nome di una strada su OpenStreetMap">
+<meta property="og:description" content="Prova un nome letto sul cartello e ottieni i tag, oppure segui il percorso a domande con le regole italiane.">
+<meta property="og:image" content="https://name.giope.re/og.png?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cartello Via Venticinque Aprile e il tag name corrispondente">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' rx='9' fill='%231b4c9a'/%3E%3Cpath d='M7 9h20v10H7zM17 19v8M11 14h12' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -21,6 +34,7 @@
   --muted: #566278;
   --line: #cfd6e0;
   --sign: #1b4c9a;
+  --link: #1b4c9a;
   --sign-ink: #ffffff;
   --sign-soft: #e3ebf7;
   --good: #1c7342;
@@ -37,14 +51,14 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0e131a; --surface: #161d27; --ink: #e5eaf2; --muted: #9ba7b9; --line: #2b3646;
-    --sign: #3d76d4; --sign-ink: #ffffff; --sign-soft: #1a2a42;
+    --sign: #356bc7; --link: #8ab2f5; --sign-ink: #ffffff; --sign-soft: #1a2a42;
     --good: #5cc488; --good-soft: #15301f; --bad: #ff8a7d; --bad-soft: #3a1c19;
     --warn: #f0be5a; --warn-soft: #36290f; --tag-bg: #212b38; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0e131a; --surface: #161d27; --ink: #e5eaf2; --muted: #9ba7b9; --line: #2b3646;
-  --sign: #3d76d4; --sign-ink: #ffffff; --sign-soft: #1a2a42;
+  --sign: #356bc7; --link: #8ab2f5; --sign-ink: #ffffff; --sign-soft: #1a2a42;
   --good: #5cc488; --good-soft: #15301f; --bad: #ff8a7d; --bad-soft: #3a1c19;
   --warn: #f0be5a; --warn-soft: #36290f; --tag-bg: #212b38; color-scheme: dark;
 }
@@ -62,8 +76,8 @@ h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; letter-spacing: -0.01e
 h2 { font-size: 1.6rem; font-weight: 700 }
 h3 { font-size: 1.12rem; font-weight: 600 }
 p { margin: 0 }
-a { color: var(--sign) }
-a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--sign); outline-offset: 2px }
+a { color: var(--link) }
+a:focus-visible, button:focus-visible, input:focus-visible, .scroll:focus-visible { outline: 3px solid var(--link); outline-offset: 2px }
 code, .tag { font-family: var(--f-mono); font-size: 0.86em }
 .tag { background: var(--tag-bg); border-radius: 4px; padding: 1px 6px; white-space: nowrap }
 .eyebrow { font-family: var(--f-display); font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.78rem; color: var(--muted) }
@@ -77,6 +91,11 @@ code, .tag { font-family: var(--f-mono); font-size: 0.86em }
 header { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 32px; align-items: center }
 header .intro { display: grid; gap: 14px; max-width: 62ch }
 .lead { font-size: 1.12rem; color: var(--muted) }
+.home { justify-self: start; font-family: var(--f-display); font-weight: 600; padding: 6px 0 }
+.jump { display: flex; flex-wrap: wrap; gap: 10px }
+.jump a { font-family: var(--f-display); font-weight: 600; text-decoration: none; border: 1px solid var(--link); border-radius: 8px; padding: 10px 16px }
+.jump a:first-child { background: var(--sign); border-color: var(--sign); color: var(--sign-ink) }
+section { scroll-margin-top: 16px }
 .sources { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 0.95rem }
 .hero-sign { display: grid; gap: 10px; justify-items: center }
 .plate {
@@ -112,11 +131,11 @@ header .intro { display: grid; gap: 14px; max-width: 62ch }
 .arm { grid-column: 3; grid-row: 1; position: relative; height: 44px }
 .arm::before { content: ""; position: absolute; left: 0; right: 8px; top: 21px; height: 2px; background: var(--sign) }
 .arm::after { content: ""; position: absolute; right: 0; top: 16px; border: 6px solid transparent; border-left: 9px solid var(--sign); border-right: 0 }
-.arm i { position: absolute; left: 50%; top: 0; transform: translateX(-60%); font-style: normal; font-family: var(--f-display); font-weight: 700; font-size: 0.8rem; color: var(--sign); text-transform: uppercase; letter-spacing: 0.06em }
+.arm i { position: absolute; left: 50%; top: 0; transform: translateX(-60%); font-style: normal; font-family: var(--f-display); font-weight: 700; font-size: 0.8rem; color: var(--link); text-transform: uppercase; letter-spacing: 0.06em }
 .a { grid-column: 4; grid-row: 1; background: var(--sign-soft); border-radius: 10px; padding: 14px 16px; display: grid; gap: 10px; align-self: start; min-width: 0 }
 .a .lbl { display: none }
 .a ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px }
-.a li::marker { color: var(--sign) }
+.a li::marker { color: var(--link) }
 .a .note { font-size: 0.9rem; color: var(--muted) }
 .exs { display: grid; gap: 6px }
 .ex { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 0.95rem }
@@ -141,7 +160,9 @@ header .intro { display: grid; gap: 14px; max-width: 62ch }
 .scroll { overflow-x: auto }
 
 /* Controllo */
-.checker { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start }
+/* Sul telefono la risposta sta subito sotto il campo, prima degli esempi. */
+.checker { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 24px; align-items: start }
+.checker .result { grid-column: 2; grid-row: 1 / span 2 }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; display: grid; gap: 14px; min-width: 0 }
 label { font-family: var(--f-display); font-weight: 600 }
 input[type="text"] {
@@ -204,8 +225,8 @@ footer { color: var(--muted); font-size: 0.88rem; display: grid; gap: 6px; max-w
   .step { grid-template-columns: 44px minmax(0, 1fr) }
   .arm { display: none }
   .a { grid-column: 2; grid-row: 2; margin: 10px 0 0 10px }
-  .a .lbl { display: block; font-family: var(--f-display); font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--sign) }
-  .checker { grid-template-columns: minmax(0, 1fr) }
+  .a .lbl { display: block; font-family: var(--f-display); font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--link) }
+  .checker { display: flex; flex-direction: column; align-items: stretch; gap: 16px }
   .terms.two { grid-template-columns: minmax(0, 1fr) }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -221,9 +242,14 @@ footer { color: var(--muted); font-size: 0.88rem; display: grid; gap: 6px; max-w
 
 <header>
   <div class="intro">
+    <a class="home" href="https://giope.re/">← giope.re</a>
     <span class="eyebrow">OpenStreetMap Italia · tag <code>name</code></span>
     <h1>Come scrivere il nome di una strada</h1>
-    <p class="lead">Un percorso a domande per trasformare quello che leggi sul cartello in un <code>name=*</code> corretto. Segue le convenzioni della comunità italiana di OSM, che adottano le istruzioni Istat sull'ordinamento ecografico con alcune eccezioni.</p>
+    <p class="lead">Un controllo e un percorso a domande per trasformare quello che leggi sul cartello in un <code>name=*</code> corretto. Segue le convenzioni della comunità italiana di OSM, che adottano le istruzioni Istat sull'ordinamento ecografico con alcune eccezioni.</p>
+    <nav class="jump" aria-label="In questa pagina">
+      <a href="#prova">Prova un nome</a>
+      <a href="#percorso">Segui il percorso</a>
+    </nav>
     <div class="sources">
       <a href="https://wiki.openstreetmap.org/wiki/IT:Editing_Standards_and_Conventions#Nomi_delle_strade" target="_blank" rel="noopener">Wiki OSM: Nomi delle strade</a>
       <a href="https://www.agenziaentrate.gov.it/portale/documents/20143/266134/Informativa+Istat_Istruzioni+ordinamento+ecografico.pdf/c7cd141f-4acb-cf5a-42b3-04ade2c69474" target="_blank" rel="noopener">Istat: Istruzioni per l'ordinamento ecografico (PDF)</a>
@@ -238,7 +264,43 @@ footer { color: var(--muted); font-size: 0.88rem; display: grid; gap: 6px; max-w
   </div>
 </header>
 
-<section aria-labelledby="h-flow">
+<section id="prova" aria-labelledby="h-check">
+  <div class="section-head">
+    <h2 id="h-check">Prova un nome</h2>
+    <p>Scrivi il nome come lo leggi sul cartello o nei dati importati. Il controllo segnala cosa toccare e propone una forma da verificare.</p>
+  </div>
+  <div class="checker">
+    <form class="panel" id="check-form" autocomplete="off">
+      <label for="nome-input">Nome sul cartello</label>
+      <input type="text" id="nome-input" value="V.LE IV NOVEMBRE" spellcheck="false">
+    </form>
+    <div class="panel result" id="result" aria-live="polite"></div>
+    <div class="panel">
+      <div>
+        <span class="eyebrow">Esempi</span>
+        <div class="samples" id="samples">
+          <button type="button">PIAZZA DELLA LIBERTA'</button>
+          <button type="button">Via S. Antonio</button>
+          <button type="button">Via San Stefano</button>
+          <button type="button">Via Santa Agata</button>
+          <button type="button">Piazza Garibaldi</button>
+          <button type="button">Via don Giovanni Minzoni</button>
+          <button type="button">Via Prof. Dott. Angelo Nicolato</button>
+          <button type="button">Via Fratelli Carlo e Nello Rosselli</button>
+          <button type="button">Via G. Garibaldi (già Via Roma)</button>
+          <button type="button">Piazza Papa Giovanni Paolo II</button>
+          <button type="button">Via 25 aprile</button>
+          <button type="button">via 4 cantoni</button>
+          <button type="button">Via Palestro - battaglia del 1859</button>
+          <button type="button">Via Circonvallazione Aldo Moro</button>
+        </div>
+      </div>
+      <p class="disclaimer">Il controllo è automatico e non conosce la storia della strada. Il nome ufficiale lo stabilisce il Comune: usa la proposta come punto di partenza.</p>
+    </div>
+  </div>
+</section>
+
+<section id="percorso" aria-labelledby="h-flow">
   <div class="section-head">
     <h2 id="h-flow">Il percorso</h2>
     <p>Parti dal punto 0 e scendi. Quando la risposta è sì, applica la regola a destra e poi continua con il punto successivo: un nome può toccare più passaggi.</p>
@@ -425,7 +487,7 @@ footer { color: var(--muted); font-size: 0.88rem; display: grid; gap: 6px; max-w
       <div class="arm"><i>Sì</i></div>
       <div class="a">
         <span class="lbl">Sì →</span>
-        <div class="scroll">
+        <div class="scroll" tabindex="0" role="region" aria-label="Regole per le date">
           <table class="dates">
             <thead><tr><th>La data ha</th><th>Regola</th><th>Esempio</th></tr></thead>
             <tbody>
@@ -519,40 +581,6 @@ footer { color: var(--muted); font-size: 0.88rem; display: grid; gap: 6px; max-w
   </ol>
 </section>
 
-<section aria-labelledby="h-check">
-  <div class="section-head">
-    <h2 id="h-check">Prova un nome</h2>
-    <p>Scrivi il nome come lo leggi sul cartello o nei dati importati. Il controllo segnala cosa toccare e propone una forma da verificare.</p>
-  </div>
-  <div class="checker">
-    <form class="panel" id="check-form" autocomplete="off">
-      <label for="nome-input">Nome sul cartello</label>
-      <input type="text" id="nome-input" value="V.LE IV NOVEMBRE" spellcheck="false">
-      <div>
-        <span class="eyebrow">Esempi</span>
-        <div class="samples" id="samples">
-          <button type="button">PIAZZA DELLA LIBERTA'</button>
-          <button type="button">Via S. Antonio</button>
-          <button type="button">Via San Stefano</button>
-          <button type="button">Via Santa Agata</button>
-          <button type="button">Piazza Garibaldi</button>
-          <button type="button">Via don Giovanni Minzoni</button>
-          <button type="button">Via Prof. Dott. Angelo Nicolato</button>
-          <button type="button">Via Fratelli Carlo e Nello Rosselli</button>
-          <button type="button">Via G. Garibaldi (già Via Roma)</button>
-          <button type="button">Piazza Papa Giovanni Paolo II</button>
-          <button type="button">Via 25 aprile</button>
-          <button type="button">via 4 cantoni</button>
-          <button type="button">Via Palestro - battaglia del 1859</button>
-          <button type="button">Via Circonvallazione Aldo Moro</button>
-        </div>
-      </div>
-      <p class="disclaimer">Il controllo è automatico e non conosce la storia della strada. Il nome ufficiale lo stabilisce il Comune: usa la proposta come punto di partenza.</p>
-    </form>
-    <div class="panel result" id="result" aria-live="polite"></div>
-  </div>
-</section>
-
 <section aria-labelledby="h-diff">
   <div class="grid2">
     <div>
@@ -560,7 +588,7 @@ footer { color: var(--muted); font-size: 0.88rem; display: grid; gap: 6px; max-w
         <h2 id="h-diff">Dove OSM e Istat si separano</h2>
         <p>La comunità italiana adotta le istruzioni Istat, ma alcune scelte valgono per lo stradario del Comune e non per la mappa.</p>
       </div>
-      <div class="scroll">
+      <div class="scroll" tabindex="0" role="region" aria-label="Differenze tra OSM e Istat">
         <table class="diff">
           <thead><tr><th>Tema</th><th>In OSM</th><th>Nello stradario Istat</th></tr></thead>
           <tbody>
